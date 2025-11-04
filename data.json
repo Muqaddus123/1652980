@@ -1,0 +1,26 @@
+[
+    {
+        "id" : 1,
+        "name" : "infinix",
+        "price" : "100000",
+        "image" : "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8nQij2ZBx0t7kk5d-fdQPs6qPHPP7jdBv1g&s"
+    },
+        {
+            "id" : 2,
+        "name" : "oppo",
+        "price" : "100000",
+        "image" : "https://images.unsplash.com/photo-1687168644714-3343aa9b5af8?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8dml2b3xlbnwwfHwwfHx8MA%3D%3D&fm=jpg&q=60&w=3000"
+    },
+        {
+            "id" : 3,
+        "name" : "Iphone",
+        "price" : "100000",
+        "image" : "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQKz48Py0IZIUQDRBEUDrmygwHSdz-QJvTvA&s"
+    },
+        {
+            "id" : 4,
+        "name" : "vivo",
+        "price" : "100000",
+        "image" : "https://images.unsplash.com/photo-1746123726090-c8e262cb3341?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHZpdm98ZW58MHx8MHx8fDA%3D&fm=jpg&q=60&w=3000"
+    }
+]
