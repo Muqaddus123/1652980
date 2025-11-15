@@ -1,5 +1,5 @@
 $(document).ready(function(){
-
+//  SPA single page application start
      function loadpage(page){
         $.ajax({
             url : page + '.html',
@@ -38,8 +38,9 @@ $(document).ready(function(){
      })
      
      loadpage('home')
+     //  SPA single page application end
 
-    //  data fetching
+    //  dynamic data fetching using ajax start
     function datafetching() {
         $.ajax({
             url : 'data.json',
@@ -50,7 +51,7 @@ $(document).ready(function(){
                 user.forEach(users =>{
                     mythml += `
                       
-            <div class="col-3">
+            <div class="col-sm-12 col-md-6 col-lg-4 col-xl-3 d-flex justify-content-center mb-5">
                 <div class="card" style="width: 18rem;">
   <img src="${users.image}" class="card-img-top" alt="...">
   <div class="card-body">
@@ -70,5 +71,33 @@ $(document).ready(function(){
     }
 
     datafetching()
+
+        //  dynamic data fetching using ajax end
+
+        // product filtration start
+       
+
+        // product filtration end
+
+
+        // dunamic product deatil display model start
+    $(document).on("click", '.view', function(e){
+        e.preventDefault()
+        let myid = $(this).data('id');
+
+        $.ajax({
+            url : 'data.json',
+            success : function(mydata){
+                let p = mydata.find(item => item.id == myid)
+                $("#m-image").attr('src', p.image)
+                $("#m-name").html(p.name)
+                $("#m-price").html(p.price)
+
+                let mymodel = new bootstrap.Model(document.getElementById("mymodel")).show()
+            }
+        })
+    })
+            // dunamic product deatil display model start
+
 
 })
