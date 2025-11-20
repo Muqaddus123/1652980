@@ -46,10 +46,10 @@ $(document).ready(function(){
             url : 'data.json',
             type : 'get',
             success : function(user) {
-                let mythml = "";
+                let myhtml = "";
 
                 user.forEach(users =>{
-                    mythml += `
+                    myhtml += `
                       
             <div class="col-sm-12 col-md-6 col-lg-4 col-xl-3 d-flex justify-content-center mb-5">
                 <div class="card" style="width: 18rem;">
@@ -65,7 +65,7 @@ $(document).ready(function(){
   
                     `
                 })
-                $("#myrow").html(mythml)
+                $("#myrow").html(myhtml)
             }
         })
     }
@@ -75,7 +75,39 @@ $(document).ready(function(){
         //  dynamic data fetching using ajax end
 
         // product filtration start
-       
+       $(document).on('click', 'filter', function(){
+            let category = $(this).data(this).data('category')
+            $.ajax({
+                 url : 'data.json',
+                 success : function(data){
+                      if(category !== 'all'){
+                           filterData = data.filter(item =>
+                                item.name.tolowerCase().includes(category.tolowerCase())
+                                                   )
+                      }
+                 }
+                let html = "";
+
+                filterData.forEach(users =>{
+                    myhtml += `
+                      
+            <div class="col-sm-12 col-md-6 col-lg-4 col-xl-3 d-flex justify-content-center mb-5">
+                <div class="card" style="width: 18rem;">
+  <img src="${users.image}" class="card-img-top" alt="...">
+  <div class="card-body">
+    <h5 class="card-title">${users.name}</h5>
+     <h5 class="card-title">${users.price}</h5>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+    <a href="#" class="btn btn-primary view" data-id="${users.id}">view Details</a>
+  </div>
+  </div>
+  </div>
+  
+                    `
+                })
+                $("#myrow").html(myhtml) 
+            })
+       }
 
         // product filtration end
 
